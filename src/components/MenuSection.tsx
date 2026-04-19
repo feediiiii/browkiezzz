@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { getAllCookies } from "../firebase/services";
 import type { Flavor } from "../data/cookies";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 import { Plus, CheckCircle } from "lucide-react";
 
 function FlavorBadge({ flavor, cookieType }: { flavor: Flavor; cookieType: CookieTypeWithFlavors }) {
@@ -156,9 +157,11 @@ function CookieCard({ cookie }: { cookie: CookieTypeWithFlavors }) {
 export default function MenuSection() {
   const [cookies, setCookies] = useState<CookieTypeWithFlavors[]>([]);
   const [loading, setLoading] = useState(true);
+  const { user } = useAuth();
 
   useEffect(() => {
     async function loadCookies() {
+      console.log("Loading cookies... Auth user:", user?.email || "Not authenticated");
       try {
         const data = await getAllCookies();
         setCookies(data);
@@ -169,7 +172,7 @@ export default function MenuSection() {
       }
     }
     loadCookies();
-  }, []);
+  }, [user]);
 
   if (loading) {
     return (

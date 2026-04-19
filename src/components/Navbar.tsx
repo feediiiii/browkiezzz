@@ -27,7 +27,7 @@ export default function Navbar() {
           🍪
         </motion.div>
         <span className="text-xl font-bold text-amber-300 tracking-wide font-serif">
-          Cookies<span className="text-white">By Maryem</span>
+          browkiezz<span className="text-white">by Hajer</span>
         </span>
       </a>
 
