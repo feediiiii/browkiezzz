@@ -9,6 +9,7 @@ import MenuSection from "./components/MenuSection";
 import OrderSection from "./components/OrderSection";
 import TrackerSection from "./components/TrackerSection";
 import Footer from "./components/Footer";
+import OrderStatusBar from "./components/OrderStatusBar";
 
 // Admin Pages
 import Login from "./pages/admin/Login";
@@ -42,7 +43,7 @@ function Store() {
 
   return (
     <CartProvider>
-      <main>
+      <main className="pb-20"> {/* Add bottom padding to account for fixed status bar */}
         <Navbar />
         <HeroSection />
         <MenuSection />
@@ -54,6 +55,7 @@ function Store() {
         <TrackerSection latestOrder={latestOrder} />
         <Footer />
       </main>
+      <OrderStatusBar />
     </CartProvider>
   );
 }

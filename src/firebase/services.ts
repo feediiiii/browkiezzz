@@ -154,64 +154,39 @@ export function subscribeToOrders(
 // ============ SEED DATA ============
 
 export async function seedInitialData(): Promise<void> {
+  // Delete all existing cookies
   const cookies = await getAllCookies();
-  if (cookies.length > 0) return; // Already seeded
+  for (const cookie of cookies) {
+    await deleteCookie(cookie.id);
+  }
 
   const initialCookies = [
     {
-      name: "Makroudh",
-      description: "Traditional Tunisian semolina pastry filled with date paste, drizzled with honey — a timeless classic.",
-      emoji: "🍯",
-      color: "#D4A853",
-      gradientFrom: "#D4A853",
-      gradientTo: "#8B5E2A",
+      name: "Prestige Luxe Collection",
+      description: "Our premium collection of luxurious chocolate cookies, crafted with the finest ingredients for an indulgent experience.",
+      emoji: "👑",
+      color: "#FFD700",
+      gradientFrom: "#FFD700",
+      gradientTo: "#B8860B",
       flavors: [
-        { id: "dates", name: "Date & Honey", available: true, price: 1.5 },
-        { id: "almond-dates", name: "Almond & Date Mix", available: true, price: 1.8 },
-        { id: "pistachio-honey", name: "Pistachio & Honey", available: true, price: 2.0 },
-        { id: "fig-honey", name: "Fig & Honey", available: false, price: 1.7 },
+        { id: "pistachio-lover", name: "Pistachio Lover", available: true, price: 10 },
+        { id: "raffa-magic", name: "Raffa Magic", available: true, price: 10 },
+        { id: "ferrero-bomb", name: "Ferrero Bomb", available: true, price: 10 },
       ],
     },
     {
-      name: "Ghraïba",
-      description: "Melt-in-your-mouth shortbread cookies made with semolina, butter, and sugar — delicate crispy bites.",
-      emoji: "✨",
-      color: "#F5CBA7",
-      gradientFrom: "#F5CBA7",
-      gradientTo: "#E59866",
+      name: "Choco Brand Collection",
+      description: "Delicious cookies inspired by popular chocolate brands, combining crunch and flavor in every bite.",
+      emoji: "🍫",
+      color: "#8B4513",
+      gradientFrom: "#8B4513",
+      gradientTo: "#654321",
       flavors: [
-        { id: "plain", name: "Classic Plain", available: true, price: 1.2 },
-        { id: "almond", name: "Almond", available: true, price: 1.5 },
-        { id: "sesame", name: "Sesame", available: true, price: 1.3 },
-        { id: "lemon-zest", name: "Lemon Zest", available: true, price: 1.4 },
-      ],
-    },
-    {
-      name: "Baklawa Cookies",
-      description: "Crispy layered pastry bites packed with nuts and soaked in fragrant rose-water syrup.",
-      emoji: "🌹",
-      color: "#A8D5A2",
-      gradientFrom: "#A8D5A2",
-      gradientTo: "#5D8A57",
-      flavors: [
-        { id: "pistachio-rose", name: "Pistachio & Rose Water", available: true, price: 2.5 },
-        { id: "walnut-cinnamon", name: "Walnut & Cinnamon", available: true, price: 2.2 },
-        { id: "almond-orange", name: "Almond & Orange Blossom", available: true, price: 2.4 },
-        { id: "hazelnut", name: "Hazelnut Crunch", available: false, price: 2.6 },
-      ],
-    },
-    {
-      name: "Kaak Warka",
-      description: "Ring-shaped cookies infused with anise, sesame, and floral water — crunchy bites of Tunisian heritage.",
-      emoji: "💍",
-      color: "#B39DDB",
-      gradientFrom: "#B39DDB",
-      gradientTo: "#7E57C2",
-      flavors: [
-        { id: "anise-sesame", name: "Anise & Sesame", available: true, price: 1.3 },
-        { id: "orange-blossom", name: "Orange Blossom", available: true, price: 1.4 },
-        { id: "vanilla", name: "Vanilla Butter", available: true, price: 1.4 },
-        { id: "chocolate-dipped", name: "Chocolate Dipped", available: false, price: 1.8 },
+        { id: "choco-rush", name: "Choco Rush (3 chocolats)", available: true, price: 9.5 },
+        { id: "smores-heaven", name: "S'mores Heaven", available: true, price: 9.5 },
+        { id: "peanut-pop", name: "Peanut Pop (M&M's Peanut)", available: true, price: 9.5 },
+        { id: "snickers-craze", name: "Snickers Craze", available: true, price: 9.5 },
+        { id: "crispy-choco", name: "Crispy Choco (M&M's Crispy)", available: true, price: 9.5 },
       ],
     },
   ] as const;

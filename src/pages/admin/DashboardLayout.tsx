@@ -37,7 +37,7 @@ export default function DashboardLayout() {
               <ChefHat className="w-5 h-5 text-black" />
             </div>
             <div>
-              <h1 className="font-bold text-white font-serif">Cookies_By_Maryam</h1>
+              <h1 className="font-bold text-white font-serif">TunisianBites</h1>
               <p className="text-xs text-amber-300/60">Admin Panel</p>
             </div>
           </div>

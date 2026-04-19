@@ -2,6 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useCart } from "../context/CartContext";
 import { createOrder } from "../firebase/services";
+import { saveOrderTracking } from "./OrderStatusBar";
 import { Minus, Plus, Trash2, ShoppingBag, CheckCircle2 } from "lucide-react";
 
 type OrderData = {
@@ -64,6 +65,10 @@ export default function OrderSection({ onOrderPlaced }: Props) {
       
       setOrderId(id);
       setSubmitted(true);
+
+      // Save order tracking for status bar
+      saveOrderTracking(id, form.name);
+
       onOrderPlaced({
         orderId: id,
         customerName: form.name,

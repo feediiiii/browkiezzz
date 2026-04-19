@@ -9,7 +9,7 @@ export default function Footer() {
             <div className="flex items-center gap-2 mb-4">
               <span className="text-3xl">🍪</span>
               <span className="text-xl font-bold text-amber-300 font-serif">
-                Cookies<span className="text-white">By Maryam</span>
+                browkiezz<span className="text-white">by Hajer</span>
               </span>
             </div>
             <p className="text-amber-100/40 text-sm leading-relaxed">
@@ -51,7 +51,7 @@ export default function Footer() {
                
                   <Instagram size={14} />
                
-                @cookies_by_maryem
+                
               </li>
                  </a>
               <li className="flex items-center gap-2 text-amber-100/40 text-sm">
@@ -63,7 +63,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-white/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="text-amber-100/20 text-sm">© 2026 Cookies_by_Maryem. All rights reserved.</p>
+          <p className="text-amber-100/20 text-sm">© 2026 browkiezzbyHajer. All rights reserved.</p>
           <p className="text-amber-100/20 text-sm flex items-center gap-1">
             Made with <Heart size={12} className="text-red-400" fill="currentColor" /> in Tunisia
           </p>
